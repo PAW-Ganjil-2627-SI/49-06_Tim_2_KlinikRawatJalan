@@ -9,7 +9,7 @@ class Tabel_ObatController extends Controller
 {
     public function index()
     {
-        $obat = Tabel_Obat::orderByDesc('id')->get(); 
+        $obat = Tabel_Obat::orderByDesc('id', 'asc')->get(); 
         return view('obat.index', compact('obat'));
     }
 

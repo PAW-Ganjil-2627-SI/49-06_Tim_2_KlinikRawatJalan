@@ -21,8 +21,9 @@ class DatabaseSeeder extends Seeder
         User::updateOrCreate([
             'username' => 'admin'],
             [
+            'name' => 'Administrator',
+            'email' => 'admin@farmasi.com',
             'password' => Hash::make('admin123'),
-            'role'=> 'admin',
         ]
         );
     }

@@ -42,6 +42,13 @@
         color: white;
         border-radius: 4px;
     }
+
+    .user-bar {
+        margin-bottom: 20px;
+        text-align: right;
+        font-weight: bold;
+        color: #2c1e1e;
+    }
 </style>
 </head>
 <body>
@@ -52,6 +59,20 @@
     </header>
 
     <main>
+        <div class="user-bar">
+            @auth
+                <span>Halo, <strong>{{ Auth::user()->username }}</strong> ({{ Auth::user()->role }})</span> | 
+                <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+                    @csrf
+                    <button type="submit" style="background: none; border: none; color: #711e6f; font-weight: bold; cursor: pointer; text-decoration: underline; padding: 0; font-size: 16px;">
+                        Logout
+                    </button>
+                </form>
+            @else
+                <a href="{{ route('login') }}">Login</a>
+            @endauth
+        </div>
+
         <h2>Daftar Obat</h2>
     
         <a href="{{ route('tabel_obat.tambah') }}" class="btn btn-primary">+ Tambah Data Obat</a>
@@ -65,7 +86,6 @@
                 <th>Pabrikan</th>
                 <th>Aksi</th>
             </tr>
-
         
             @foreach($obat as $index => $row)
             <tr>
@@ -75,12 +95,21 @@
                 <td>{{ $row->sediaan }}</td>
                 <td>{{ $row->pabrikan }}</td>
                 <td>
-                        <a href="{{ route('tabel_obat.edit', $row->id) }}" style="color: #2c1e1e; font-weight: bold; text-decoration: none;">Edit</a> | 
-                        <form action="{{ route('tabel_obat.destroy', $row->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" style="background: none; border: none; color: #711e6f; font-weight: bold; cursor: pointer; padding: 0; text-decoration: underline;">Hapus</button>
-                    </form>
+    @auth
+        <a href="{{ route('tabel_obat.edit', $row->id) }}" style="color: #2c1e1e; font-weight: bold; text-decoration: none;">Edit</a>
+        
+        @if(auth()->user()->role === 'admin')
+            | 
+            <form action="{{ route('tabel_obat.destroy', $row->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
+                @csrf
+                @method('DELETE')
+                <button type="submit" style="background: none; border: none; color: #711e6f; font-weight: bold; cursor: pointer; padding: 0; text-decoration: underline;">Hapus</button>
+            </form>
+        @endif
+    @else
+        <span style="color: #555; font-style: italic;">Silakan login</span>
+    @endauth
+</td>
                 </td>
             </tr>
             @endforeach
