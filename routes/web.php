@@ -5,7 +5,9 @@ use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\Tabel_ObatController;
 use App\Http\Controllers\AuthController;
 
-Route::get('/', [Tabel_ObatController::class, 'index'])->name('home');
+Route::get('/', function () {
+    return redirect()->route('login');
+})->name('home');
 
 Route::get('/tes-koneksi', function () {
     try {

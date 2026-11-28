@@ -7,10 +7,28 @@ use App\Models\Tabel_Obat;
 
 class Tabel_ObatController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $obat = Tabel_Obat::orderByDesc('id', 'asc')->get(); 
-        return view('obat.index', compact('obat'));
+        $query = Tabel_Obat::query();
+
+        if ($request->cari) {
+            $query->where(function ($sub) use ($request) {
+                $sub->where('nama_obat', 'like', '%' . $request->cari . '%')
+                    ->orWhere('kategori', 'like', '%' . $request->cari . '%')
+                    ->orWhere('sediaan', 'like', '%' . $request->cari . '%')
+                    ->orWhere('pabrikan', 'like', '%' . $request->cari . '%');
+            });
+        }
+
+        if ($request->kategori) {
+            $query->where('kategori', $request->kategori);
+        }
+
+        $obat = $query->orderByDesc('id', 'asc')->get();
+        $total = Tabel_Obat::count();
+        $kategoriList = Tabel_Obat::orderBy('kategori')->pluck('kategori')->unique();
+
+        return view('obat.index', compact('obat', 'total', 'kategoriList'));
     }
 
     public function tambah()

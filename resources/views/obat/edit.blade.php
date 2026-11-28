@@ -1,97 +1,69 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <title>Edit Data Obat - Katalog Farmasi</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 35px;
-            background-color: #f8ebdd; 
-            text-align: center; 
-        }
+@extends('layout')
 
-        h2 {
-            color: #2c1e1e;
-        }
+@section('title', 'Edit Data Obat')
+@section('menu', 'Katalog Farmasi')
 
-        form {
-            background-color: #a4bfcf; 
-            max-width: 450px;
-            margin: 20px auto;
-            padding: 25px;
-            border-radius: 8px;
-            border: 2px solid #2c1e1e;
-            text-align: left;
-        }
+@section('content')
+<main class="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
+    <div class="mb-6 flex items-center justify-between">
+        <div>
+            <h1 class="text-2xl font-bold text-slate-900">Edit Data Obat</h1>
+            <p class="mt-1 text-sm text-slate-500">Perbarui informasi master data obat pada katalog farmasi.</p>
+        </div>
+        <a href="{{ route('tabel_obat.index') }}" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50">
+            &larr; Kembali ke Katalog Utama
+        </a>
+    </div>
 
-        label {
-            font-weight: bold;
-            color: #2c1e1e;
-        }
+    @if ($errors->any())
+        <div class="mb-6 rounded-lg bg-red-50 p-4 border border-red-200 text-sm text-red-700">
+            <span class="font-bold">Terjadi kesalahan input:</span>
+            <ul class="mt-1 list-disc list-inside">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-        input[type="text"] {
-            width: 100%;
-            padding: 8px;
-            margin-top: 5px;
-            margin-bottom: 15px;
-            border: 1px solid #2c1e1e;
-            border-radius: 4px;
-            box-sizing: border-box;
-            background-color: #ffffff;
-        }
+    <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <form method="POST" action="{{ route('tabel_obat.update', $obat->id) }}" class="space-y-6">
+            @csrf
+            @method('PUT')
 
-        button[type="submit"] {
-            background-color: #711e6f;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-            width: 100%;
-        }
+            <div>
+                <label for="nama_obat" class="block text-sm font-semibold text-slate-700">Nama Obat:</label>
+                <input type="text" name="nama_obat" id="nama_obat" value="{{ old('nama_obat', $obat->nama_obat) }}" required
+                    class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 sm:text-sm">
+            </div>
 
-        button[type="submit"]:hover {
-            background-color: #531251;
-        }
+            <div>
+                <label for="kategori" class="block text-sm font-semibold text-slate-700">Kategori:</label>
+                <input type="text" name="kategori" id="kategori" value="{{ old('kategori', $obat->kategori) }}" required
+                    class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 sm:text-sm">
+            </div>
 
-        a {
-            color: #711e6f; 
-            text-decoration: none; 
-            font-weight: bold;
-        }
+            <div>
+                <label for="sediaan" class="block text-sm font-semibold text-slate-700">Sediaan:</label>
+                <input type="text" name="sediaan" id="sediaan" value="{{ old('sediaan', $obat->sediaan) }}" required
+                    class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 sm:text-sm">
+            </div>
 
-        a:hover {
-            text-decoration: underline;
-        }
-    </style>
-</head>
-<body>
+            <div>
+                <label for="pabrikan" class="block text-sm font-semibold text-slate-700">Pabrikan:</label>
+                <input type="text" name="pabrikan" id="pabrikan" value="{{ old('pabrikan', $obat->pabrikan) }}" required
+                    class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 sm:text-sm">
+            </div>
 
-    <h2>Edit Data Obat</h2>
-
-    <form method="POST" action="{{ route('tabel_obat.update', $obat->id) }}">
-        @csrf
-        @method('PUT') 
-
-        <label>Nama Obat:</label>
-        <input type="text" name="nama_obat" value="{{ $obat->nama_obat }}" required>
-
-        <label>Kategori:</label>
-        <input type="text" name="kategori" value="{{ $obat->kategori }}" required>
-
-        <label>Sediaan:</label>
-        <input type="text" name="sediaan" value="{{ $obat->sediaan }}" required>
-
-        <label>Pabrikan:</label>
-        <input type="text" name="pabrikan" value="{{ $obat->pabrikan }}" required>
-
-        <button type="submit" name="update">Simpan Perubahan</button>
-    </form>
-
-    <br>
-    <a href="{{ route('tabel_obat.index') }}">&larr; Kembali ke Katalog Utama</a>
-
-</body>
-</html>
+            <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-200">
+                <a href="{{ route('tabel_obat.index') }}" class="rounded-lg bg-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-300">
+                    Batal
+                </a>
+                <button type="submit" name="update" class="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                    Simpan Perubahan
+                </button>
+            </div>
+        </form>
+    </div>
+</main>
+@endsection
