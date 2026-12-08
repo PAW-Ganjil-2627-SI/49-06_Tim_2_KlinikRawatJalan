@@ -10,6 +10,6 @@ class Pasien extends Model
     protected $guarded = [];
     use HasFactory;
 
-    protected $table = 'pasien';
+    protected $table = 'pasiens';
     public $timestamps = false;
 }
