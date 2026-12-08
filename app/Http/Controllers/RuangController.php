@@ -8,11 +8,23 @@ use Illuminate\Http\Request;
 
 class RuangController extends Controller
 {
+
+    public function __construct()
+    {
+        $this->middleware('role:admin,petugas')->except(['destroyRuang', 'destroyAlat']);
+        $this->middleware('role:admin')->only(['destroyRuang', 'destroyAlat']);
+    }
+
     // Read: Menampilkan daftar ruang
     public function index()
     {
         $daftar = Ruang::all();
-        return view('index', compact('daftar'));
+        return view('ruang-index', compact('daftar'));
+    }
+
+    public function createRuang()
+    {
+        return view('ruang-create');
     }
 
     // Create: Menyimpan ruang baru
