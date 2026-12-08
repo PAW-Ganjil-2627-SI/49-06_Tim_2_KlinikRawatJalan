@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="overflow-y-scroll">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1d4ed8">
-    <title>@yield('title') | Klinik Rawat Jalan</title>
+    <title>@yield('title', 'Klinik Rawat Jalan')</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
@@ -21,9 +20,47 @@
                         {{ auth()->user()->name }} ({{ ucfirst(auth()->user()->role ?? 'guest') }})
                     </span>
 
-                    <form action="{{ route('logout') }}" method="POST">
+                {{-- Menu 4 Modul Dijadikan Satu Bar --}}
+                <div class="inline-flex flex-wrap items-center rounded-lg bg-blue-800/80 p-1">
+                    <a href="{{ route('dokter.index') }}"
+                       class="rounded-md px-3.5 py-1.5 text-sm font-medium transition {{ request()->routeIs('dokter.*') ? 'bg-white font-semibold text-blue-700 shadow-sm' : 'text-blue-100 hover:bg-blue-700/60 hover:text-white' }}">
+                        Dokter
+                    </a>
+
+                    <a href="{{ route('pasien.index') }}"
+                       class="rounded-md px-3.5 py-1.5 text-sm font-medium transition {{ request()->routeIs('pasien.*') ? 'bg-white font-semibold text-blue-700 shadow-sm' : 'text-blue-100 hover:bg-blue-700/60 hover:text-white' }}">
+                        Pasien
+                    </a>
+
+                    <a href="{{ route('tabel_obat.index') }}"
+                       class="rounded-md px-3.5 py-1.5 text-sm font-medium transition {{ request()->routeIs('tabel_obat.*') ? 'bg-white font-semibold text-blue-700 shadow-sm' : 'text-blue-100 hover:bg-blue-700/60 hover:text-white' }}">
+                        Farmasi &amp; Obat
+                    </a>
+
+                    <a href="{{ route('ruang.index') }}"
+                       class="rounded-md px-3.5 py-1.5 text-sm font-medium transition {{ request()->routeIs('ruang.*') ? 'bg-white font-semibold text-blue-700 shadow-sm' : 'text-blue-100 hover:bg-blue-700/60 hover:text-white' }}">
+                        Ruang Poliklinik
+                    </a>
+                </div>
+            </div>
+
+            {{-- Kanan: Info User & Tombol Logout Terpisah --}}
+            @auth
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2 text-sm text-blue-100">
+                        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                        <span class="font-medium text-white">{{ auth()->user()->name }}</span>
+                        <span class="rounded bg-blue-900/70 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-blue-200">
+                            {{ auth()->user()->role }}
+                        </span>
+                    </div>
+
+                    <form action="{{ route('logout') }}" method="POST" class="inline">
                         @csrf
-                        <button type="submit" class="rounded-full bg-white px-3 py-2 text-xs font-semibold text-blue-800 hover:bg-blue-50 sm:px-4 sm:text-sm">Logout</button>
+                        <button type="submit"
+                                class="rounded-lg bg-rose-500 px-3.5 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-600">
+                            Logout
+                        </button>
                     </form>
                 @endauth
             </nav>
