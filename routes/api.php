@@ -1,21 +1,27 @@
 <?php
 
-use Illuminate\Http\Request;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\DokterController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| is assigned the "api" middleware group. Enjoy building your API!
-|
-*/
+Route::name('api.')->group(function () {
+    // Tanpa token
+    Route::post('/login', [AuthController::class, 'login'])
+        ->middleware('throttle:5,1')->name('login');
 
-Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
-    return $request->user();
+    Route::apiResource('dokter', DokterController::class)
+        ->only(['index', 'store', 'show']);
+
+    // Wajib token
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+        Route::put('/dokter/{dokter}', [DokterController::class, 'update'])
+            ->middleware('role:admin,petugas')
+            ->can('update', 'dokter')->name('dokter.update');
+
+        Route::delete('/dokter/{dokter}', [DokterController::class, 'destroy'])
+            ->middleware('role:admin')
+            ->can('delete', 'dokter')->name('dokter.destroy');
+    });
 });
-
-require __DIR__.'/modules/dokter_medis_api.php';
