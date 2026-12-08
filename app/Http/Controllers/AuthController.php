@@ -9,29 +9,22 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
-        if (Auth::check()) {
-            return redirect()->route('tabel_obat.index');
-        }
-        return view('auth.login');
+        return view('login');
     }
 
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'username' => ['required', 'string'],
-            'password' => ['required', 'string'],
+            'email' => 'required|email',
+            'password' => 'required',
         ]);
 
-    if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-
-            return redirect()->intended(route('tabel_obat.index'))
-                ->with('success', 'Selamat datang, ' . Auth::user()->username . '!');
+            return redirect()->intended(route('ruang.index'));
         }
 
-        return back()
-            ->withErrors(['username' => 'Username atau password salah.'])
-            ->onlyInput('username');
+        return back()->withErrors(['email' => 'Email atau password salah.'])->onlyInput('email');
     }
 
     public function logout(Request $request)
@@ -39,7 +32,6 @@ class AuthController extends Controller
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-
-        return redirect()->route('home')->with('success', 'Anda berhasil logout.');
+        return redirect()->route('login');
     }
 }

@@ -1,8 +1,8 @@
 <?php
 
-use App\Http\Controllers\Api\PasienController;
+use App\Http\Controllers\Api\RuangController;
 use Illuminate\Support\Facades\Route;
 
 Route::name('api.')->group(function () {
-    Route::apiResource('pasien', PasienController::class);
+    Route::apiResource('ruang', RuangController::class);
 });
