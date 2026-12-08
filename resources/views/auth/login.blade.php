@@ -1,36 +1,61 @@
-@extends('layout')
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Katalog Farmasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex min-h-screen items-center justify-center bg-slate-100 px-4 py-12 sm:px-6 lg:px-8">
+    <div class="w-full max-w-md space-y-8 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div>
+            <h2 class="text-center text-2xl font-bold tracking-tight text-slate-900">Login Katalog Farmasi</h2>
+            <p class="mt-2 text-center text-sm text-slate-500">Sistem Informasi Klinik Rawat Jalan</p>
+        </div>
 
-@section('title', 'Login')
-@section('menu', 'Login')
+        @if ($errors->any())
+            <div class="rounded-lg bg-red-50 p-4 border border-red-200 text-sm text-red-700">
+                <ul class="list-disc list-inside">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-@section('content')
-<main class="mx-auto max-w-md px-4 py-12 sm:px-6">
-    <h1 class="mb-6 text-center text-2xl font-bold tracking-tight text-slate-900">Login Admin</h1>
-
-    <section class="rounded-xl bg-white p-5 shadow-sm sm:p-7">
-        <form action="{{ route('login') }}" method="POST" class="space-y-5">
+        <form class="mt-8 space-y-6" action="{{ route('login.proses') }}" method="POST">
             @csrf
 
-            <div>
-                <label for="email" class="mb-1.5 block text-sm font-medium text-slate-700">Email</label>
-                <input id="email" name="email" type="email" value="{{ old('email') }}" placeholder="test@gmail.com"
-                    class="block w-full rounded-lg border {{ $errors->has('email') ? 'border-red-500' : 'border-slate-300' }} px-3 py-2.5 text-sm shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
-                @error('email')
-                    <p class="mt-1.5 text-sm text-red-700">{{ $message }}</p>
-                @enderror
+            <div class="space-y-4 rounded-md shadow-sm">
+                <div>
+                    <label for="username" class="block text-sm font-semibold text-slate-700">Username</label>
+                    <input type="text" id="username" name="username" value="{{ old('username') }}" required autofocus
+                        class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 sm:text-sm"
+                        placeholder="Masukkan username">
+                    @error('username')
+                        <p class="mt-1 text-xs text-red-600">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-semibold text-slate-700">Password</label>
+                    <input type="password" id="password" name="password" required
+                        class="mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-slate-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 sm:text-sm"
+                        placeholder="Masukkan password">
+                </div>
+
+                <div class="flex items-center gap-2 pt-1">
+                    <input type="checkbox" id="remember" name="remember" class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                    <label for="remember" class="text-sm text-slate-600 select-none">Ingat saya</label>
+                </div>
             </div>
 
             <div>
-                <label for="password" class="mb-1.5 block text-sm font-medium text-slate-700">Password</label>
-                <input id="password" name="password" type="password" placeholder="Password"
-                    class="block w-full rounded-lg border {{ $errors->has('password') ? 'border-red-500' : 'border-slate-300' }} px-3 py-2.5 text-sm shadow-sm placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200">
-                @error('password')
-                    <p class="mt-1.5 text-sm text-red-700">{{ $message }}</p>
-                @enderror
+                <button type="submit" class="w-full rounded-lg bg-blue-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+                    Masuk
+                </button>
             </div>
-
-            <button type="submit" class="w-full rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">Login</button>
         </form>
-    </section>
-</main>
-@endsection
+    </div>
+</body>
+</html>

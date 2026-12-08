@@ -7,41 +7,39 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    // tampilkan form login
     public function showLogin()
     {
+        if (Auth::check()) {
+            return redirect()->route('tabel_obat.index');
+        }
         return view('auth.login');
     }
 
-    // proses login
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'email'    => 'required|email',
-            'password' => 'required',
-        ], [
-            'required' => 'Bagian ini wajib diisi.',
-            'email'    => 'Format email tidak valid.',
+            'username' => ['required', 'string'],
+            'password' => ['required', 'string'],
         ]);
 
-        // cocokkan email & password dengan tabel users
-        if (Auth::attempt($credentials)) {
+    if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return redirect()->route('dokter.index');
+
+            return redirect()->intended(route('tabel_obat.index'))
+                ->with('success', 'Selamat datang, ' . Auth::user()->username . '!');
         }
 
         return back()
-            ->withErrors(['email' => 'Email atau password salah.'])
-            ->withInput($request->only('email'));
+            ->withErrors(['username' => 'Username atau password salah.'])
+            ->onlyInput('username');
     }
 
-    // proses logout
     public function logout(Request $request)
     {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->route('home')->with('success', 'Anda berhasil logout.');
     }
 }
