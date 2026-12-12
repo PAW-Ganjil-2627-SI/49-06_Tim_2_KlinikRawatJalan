@@ -5,7 +5,7 @@
 
 @section('content')
 <main class="mx-auto max-w-md px-4 py-12 sm:px-6">
-    <h1 class="mb-6 text-center text-2xl font-bold tracking-tight text-slate-900">Login Admin</h1>
+    <h1 class="mb-6 text-center text-2xl font-bold tracking-tight text-slate-900">Login</h1>
 
     <section class="rounded-xl bg-white p-5 shadow-sm sm:p-7">
         <form action="{{ route('login') }}" method="POST" class="space-y-5">

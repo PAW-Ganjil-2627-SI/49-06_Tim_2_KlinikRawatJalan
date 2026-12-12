@@ -55,3 +55,7 @@ Route::middleware('auth')->group(function () {
         Route::delete('/alat/{id}', [RuangController::class, 'destroyAlat'])->name('alat.destroy');
     });
 });
+
+    Route::get('/api/obat', function () {
+    return \App\Models\Tabel_Obat::all();
+});

@@ -18,14 +18,14 @@ class DatabaseSeeder extends Seeder
     {
         User::create([
             'name' => 'Admin Klinik',
-            'email' => 'admin@klinik.test',
+            'email' => 'admin@gmail.com',
             'password' => 'password',
             'role' => 'admin',
         ]);
 
         User::create([
             'name' => 'Petugas Klinik',
-            'email' => 'petugas@klinik.test',
+            'email' => 'petugas@gmail.com',
             'password' => 'password',
             'role' => 'petugas',
         ]);
