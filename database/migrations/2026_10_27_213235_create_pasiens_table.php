@@ -16,6 +16,8 @@ return new class extends Migration
             $table->date('tanggal_lahir');
             $table->string('no_hp', 15);
             $table->timestamps();
+            $table->string('email', 100);
+            $table->text('alamat')->nullable();
         });
     }
 
