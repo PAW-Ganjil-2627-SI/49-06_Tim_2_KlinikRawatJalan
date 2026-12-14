@@ -45,7 +45,7 @@ class PasienController extends Controller
     public function edit($id)
     {
         $pasien = Pasien::findOrFail($id);
-        return view('pasien.edit', compact('pasien'));
+        return view('pasien.edit', compact('pasiens'));
     }
 
     // UPDATE: simpan perubahan

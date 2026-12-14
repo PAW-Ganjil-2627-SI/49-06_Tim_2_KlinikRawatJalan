@@ -55,3 +55,6 @@ Route::middleware('auth')->group(function () {
         Route::delete('/alat/{id}', [RuangController::class, 'destroyAlat'])->name('alat.destroy');
     });
 });
+Route::get('/api/pasiens', function () {
+    return \App\Models\Pasien::all();
+});
