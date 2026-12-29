@@ -29,10 +29,13 @@ class PasienController extends Controller
             'jenis_kelamin' => 'required',
             'tanggal_lahir' => 'required|date',
             'no_hp'         => 'required|max:15',
+            'email'         => 'required|max:100|email',
+            'alamat'        => 'max:300',
         ], [
             'required' => 'Bagian ini wajib diisi.',
             'max'      => 'Maksimal :max karakter.',
             'date'     => 'Format tanggal tidak valid.',
+            'email'    => 'Format email tidak valid.',
         ]);
 
         Pasien::create($request->except('_token'));

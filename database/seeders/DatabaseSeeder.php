@@ -29,5 +29,12 @@ class DatabaseSeeder extends Seeder
             'password' => 'password',
             'role' => 'petugas',
         ]);
+
+        $this->call([
+            DokterSeeder::class,
+            PasienSeeder::class,
+            ObatSeeder::class,
+            RuangSeeder::class,
+        ]);
     }   
 }

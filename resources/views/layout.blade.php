@@ -68,5 +68,21 @@
     @yield('isi')
     @yield('main')
 
+    <footer class="mt-10 border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500">
+            @hasSection('footer')
+            @yield('footer')
+            @elseif (request()->is('dokter*'))
+            Created by <strong class="text-slate-700">Gregori Paul Simangunsong</strong> | 102022530063 | SI4906 | Kelompok 2 | Modul B: Dokter &amp; Medis
+            @elseif (request()->is('pasien*'))
+            Created by <strong class="text-slate-700">Christian Anugrah Hadinata Saragih</strong> | 102022500350 | SI4906 | Kelompok 2 | Modul A: Pendaftaran &amp; Pasien
+            @elseif (request()->is('data-obat*'))
+            Created by <strong class="text-slate-700">Nabila Isya Putri</strong> | 102022500011 | SI4906 | Kelompok 2 | Modul C: Farmasi &amp; Obat
+            @elseif (request()->is('ruang*') || request()->is('alat-medis*') || request()->is('alat_medis*'))
+            Created by <strong class="text-slate-700">Muhammad Nadhif Wijaya</strong> | 102022500033 | SI4906 | Kelompok 2 | Modul D: Ruang Poliklinik &amp; Alat Medis
+            @else
+            Created by <strong class="text-slate-700">Tim 2</strong> | SI4906 | Kelompok 2 | Sistem Informasi Klinik Rawat Jalan
+            @endif
+        </footer>
+
 </body>
 </html>
