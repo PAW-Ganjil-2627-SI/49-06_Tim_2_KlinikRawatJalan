@@ -19,14 +19,14 @@ class DatabaseSeeder extends Seeder
         User::create([
             'name' => 'Admin Klinik',
             'email' => 'admin@gmail.com',
-            'password' => 'password',
+            'password' => Hash::make('password'),
             'role' => 'admin',
         ]);
 
         User::create([
             'name' => 'Petugas Klinik',
             'email' => 'petugas@gmail.com',
-            'password' => 'password',
+            'password' => Hash::make('password'),
             'role' => 'petugas',
         ]);
 
