@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Ruang;
 use App\Models\AlatMedis;
+use App\Models\Dokter;
 use Illuminate\Http\Request;
 
 class RuangController extends Controller
@@ -16,21 +17,29 @@ class RuangController extends Controller
     }
 
     // Read: Menampilkan daftar ruang
-    public function index()
+    public function index(Request $request)
     {
-        $daftar = Ruang::all();
-        return view('ruang-index', compact('daftar'));
+        $dokterId = $request->query('dokter_id');
+
+        $daftar = Ruang::with('dokterKepala')
+            ->when($dokterId, fn ($query) => $query->where('dokter_kepala_id', $dokterId))
+            ->get();
+        $dokters = Dokter::orderBy('nama')->get();
+
+        return view('ruang-index', compact('daftar', 'dokters', 'dokterId'));
     }
 
     public function createRuang()
     {
-        return view('ruang-create');
+        $dokters = Dokter::orderBy('nama')->get();
+        return view('ruang-create', compact('dokters'));
     }
 
     // Create: Menyimpan ruang baru
     public function storeRuang(Request $request)
     {
-        $request->validate([
+        $data = $request->validate([
+            'dokter_kepala_id' => 'nullable|exists:dokter,id',
             'nama_ruang' => 'required',
             'jenis_poli' => 'required|in:Gigi,Umum',
             'gedung' => 'required',
@@ -38,19 +47,21 @@ class RuangController extends Controller
             'kapasitas' => 'required',
         ]);
 
-        Ruang::create($request->all());
+        Ruang::create($data);
         return redirect()->route('ruang.index')->with('success', 'Ruang berhasil ditambahkan.');
     }
     // Update: Menampilkan form edit ruang
     public function editRuang($id)
     {
         $ruang = Ruang::findOrFail($id);
-        return view('ruang-edit', compact('ruang'));
+        $dokters = Dokter::orderBy('nama')->get();
+        return view('ruang-edit', compact('ruang', 'dokters'));
     }
     // Update: Menyimpan perubahan ruang
     public function updateRuang(Request $request, $id)
     {
         $data = $request->validate([
+            'dokter_kepala_id' => 'nullable|exists:dokter,id',
             'nama_ruang' => 'required',
             'jenis_poli' => 'required|in:Gigi,Umum',
             'gedung' => 'required',
@@ -71,7 +82,7 @@ class RuangController extends Controller
     // Detail Ruang & Inventaris Alat Medis
     public function show($id)
     {
-        $ruang = Ruang::with('alatMedis')->findOrFail($id);
+        $ruang = Ruang::with(['alatMedis', 'dokterKepala'])->findOrFail($id);
         return view('ruang-detail', compact('ruang'));
     }
 

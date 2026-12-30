@@ -26,6 +26,24 @@
         @endif
     </div>
 
+    {{-- Saring Berdasarkan Dokter Kepala --}}
+    <form action="{{ route('ruang.index') }}" method="GET" class="mb-6 flex flex-wrap items-center gap-2">
+        <select name="dokter_id" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+            <option value="">Semua Dokter</option>
+            @foreach ($dokters as $d)
+                <option value="{{ $d->id }}" @selected($dokterId == $d->id)>{{ $d->nama }}</option>
+            @endforeach
+        </select>
+        <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">
+            Saring
+        </button>
+        @if ($dokterId)
+            <a href="{{ route('ruang.index') }}" class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                Lihat Semua Poli
+            </a>
+        @endif
+    </form>
+
     {{-- Daftar Kartu Ruang --}}
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
         @forelse ($daftar as $r)
@@ -40,6 +58,7 @@
                     <div class="space-y-1 text-sm text-slate-600">
                         <p><span class="font-medium text-slate-700">Lokasi:</span> {{ $r->gedung }}, Lantai {{ $r->lantai }}</p>
                         <p><span class="font-medium text-slate-700">Kapasitas:</span> {{ $r->kapasitas }}</p>
+                        <p><span class="font-medium text-slate-700">Dokter Kepala:</span> {{ $r->dokterKepala->nama ?? 'Belum ditentukan' }}</p>
                     </div>
                 </div>
 
@@ -73,7 +92,11 @@
             </div>
         @empty
             <div class="col-span-full rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
-                Belum ada data ruang poliklinik. Klik tombol <strong>+ Tambah Ruang</strong> di atas untuk menambahkan.
+                @if ($dokterId)
+                    Dokter ini belum menjadi kepala di poli mana pun.
+                @else
+                    Belum ada data ruang poliklinik. Klik tombol <strong>+ Tambah Ruang</strong> di atas untuk menambahkan.
+                @endif
             </div>
         @endforelse
     </div>

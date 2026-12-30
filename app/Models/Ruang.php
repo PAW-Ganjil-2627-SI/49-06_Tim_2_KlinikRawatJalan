@@ -12,6 +12,11 @@ class Ruang extends Model
     protected $table = 'ruangs';
     protected $guarded = ['id'];
 
+    public function dokterKepala()
+    {
+        return $this->belongsTo(Dokter::class, 'dokter_kepala_id');
+    }
+
     public function alatMedis()
     {
         return $this->hasMany(AlatMedis::class, 'ruang_id');
