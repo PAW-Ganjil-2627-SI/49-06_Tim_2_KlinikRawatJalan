@@ -12,5 +12,9 @@ class Tabel_Obat extends Model
 
     public $timestamps = false;
 
-    protected $fillable = ['nama_obat', 'kategori', 'sediaan', 'pabrikan'];
+    protected $fillable = ['nama_obat', 'kategori', 'sediaan', 'pabrikan','poli'];
+    public function poli()
+    {
+        return $this->belongsTo(Poli::class, 'poli');
+    }
 }
