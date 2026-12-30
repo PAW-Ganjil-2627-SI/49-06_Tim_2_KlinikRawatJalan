@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1d4ed8">
     <title>@yield('title') | Klinik Rawat Jalan</title>
-    <script src="{{ asset('tailwind.js') }}"></script>
+    <script src="{{ asset('tailwind.js') }}"></script> 
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
     <header class="bg-gradient-to-r from-blue-800 to-blue-600 text-white shadow-lg">
